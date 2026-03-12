@@ -1,0 +1,17 @@
+services:
+  vik-energo:
+    build: .
+    container_name: vik-energo-pro
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      # Persist SQLite database between restarts
+      - ./data:/app/data
+    environment:
+      DATABASE_URL: "sqlite:///data/outages.db"
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
